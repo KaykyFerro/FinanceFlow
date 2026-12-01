@@ -1,6 +1,6 @@
 {
   "name": "financeflow-desktop",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "private": true,
   "description": "FinanceFlow 0.1 BETA - finanças, estoque e sincronização pelo Google Drive.",
   "main": "desktop/main.cjs",
@@ -11,8 +11,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "start:desktop": "electron .",
-    "dist:windows": "electron-builder --win nsis --x64 --publish never",
-    "release:windows": "electron-builder --win nsis --x64 --publish always"
+    "dist:windows": "electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
     "electron-updater": "6.8.11"

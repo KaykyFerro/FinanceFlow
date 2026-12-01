@@ -29,7 +29,19 @@ jobs:
       - name: Install release dependencies
         run: npm ci
 
-      - name: Build installer and publish update feed
-        run: npm run release:windows
+      - name: Build installer and update metadata
+        run: npm run dist:windows
+
+      - name: Publish installer and update metadata
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: FinanceFlow 0.1 BETA
+          body_path: RELEASE_NOTES.md
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: |
+            release/FinanceFlow-Setup-*.exe*
+            release/*.yml
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

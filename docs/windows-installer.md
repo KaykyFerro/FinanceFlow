@@ -12,7 +12,7 @@ O aplicativo Windows abre a versão web publicada do FinanceFlow, mantém seus d
 1. Atualize a versão em `package.json` e o rótulo/versão em `config.js`.
 2. Troque o nome do cache em `service-worker.js` para a mesma versão, para que os dispositivos instalados recebam a nova interface.
 3. Atualize `RELEASE_NOTES.md`.
-4. Envie a alteração para `main` e crie uma tag igual à versão com prefixo `v`, como `v0.1.0-beta.1`.
-5. O workflow `.github/workflows/windows-installer.yml` compila o instalador no Windows e o publica como prerelease. Os aplicativos instalados encontram esse release pelo botão **Verificar atualizações**.
+4. Envie a alteração para `main` e crie uma tag igual à versão com prefixo `v`, como `v0.1.0-beta.3`.
+5. O workflow `.github/workflows/windows-installer.yml` compila o instalador no Windows e anexa o executável e os manifestos de atualização ao prerelease. Os aplicativos instalados encontram esse release pelo botão **Verificar atualizações**.
 
 O workflow requer `contents: write` do `GITHUB_TOKEN`, já configurado. Não é necessário salvar uma chave pessoal de publicação no repositório.
