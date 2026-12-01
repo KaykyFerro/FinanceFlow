@@ -1,0 +1,35 @@
+name: Build and publish Windows installer
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out release
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Generate app icons
+        shell: pwsh
+        run: ./scripts/generate-icons.ps1
+
+      - name: Install release dependencies
+        run: npm ci
+
+      - name: Build installer and publish update feed
+        run: npm run release:windows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

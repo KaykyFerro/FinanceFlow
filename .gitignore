@@ -15,3 +15,9 @@ appsettings.Local.json
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+
+# Node.js and desktop installer outputs
+node_modules/
+release/
+dist/
+npm-debug.log*

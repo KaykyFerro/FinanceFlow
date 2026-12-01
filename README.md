@@ -13,18 +13,27 @@ FinanceFlow is a static app for store finances and inventory. It runs in the bro
 - Works on one device without Drive. Optional JSON backup and restore are in Settings.
 - Synchronizes shared Drive event files automatically every 15 seconds while the Google access token is active. **Atualizar agora** runs a manual synchronization.
 - Imports all stores and their settings from the selected Drive folder.
+- Installs as a browser app or as a Windows app, with update controls in **Configurações → Instalação e atualizações**.
 
 Changes are saved locally first. Drive writes are append-only event packets, so two people can add purchases or other records at the same time without replacing a shared database file. Entity edits are merged per field; simultaneous edits to the same field use the most recent event. Stock and account totals are calculated from their movement records.
 
 ## Run locally
 
-Serve the repository over HTTP so the browser can load the JavaScript files and IndexedDB:
+Serve the repository over HTTP so the browser can load the JavaScript files, IndexedDB, and installable app:
 
 ```powershell
-py -m http.server 8000
+npm run serve
 ```
 
 Then open [http://localhost:8000](http://localhost:8000). The local app works without any Google configuration.
+
+## Install and update
+
+Open the FinanceFlow site in a supported browser and choose **Instalar no dispositivo** in Settings, or use the browser's install menu. The installed web app caches its interface and checks for published versions from inside the app.
+
+For Windows, download the **FinanceFlow 0.1 BETA** installer from the [GitHub release](https://github.com/KaykyFerro/FinanceFlow/releases/latest). The installer creates Start Menu and desktop shortcuts. Open **Configurações → Instalação e atualizações** inside the app to check, download, and apply a newer Windows release.
+
+The GitHub Actions workflow builds and publishes a Windows x64 installer whenever a `v*` tag is pushed. The app's Windows updater reads the release feed from this repository. See [Windows installer and releases](docs/windows-installer.md) for the release steps.
 
 ## Connect Google Drive
 

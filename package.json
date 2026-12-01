@@ -1,0 +1,62 @@
+{
+  "name": "financeflow-desktop",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "FinanceFlow 0.1 BETA - finanças, estoque e sincronização pelo Google Drive.",
+  "main": "desktop/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaykyFerro/FinanceFlow.git"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "start:desktop": "electron .",
+    "dist:windows": "electron-builder --win nsis --x64 --publish never",
+    "release:windows": "electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "br.com.financeflow.desktop",
+    "productName": "FinanceFlow",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "frontend/assets/financeflow-icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "frontend/assets/financeflow-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "FinanceFlow-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "KaykyFerro",
+      "repo": "FinanceFlow",
+      "releaseType": "prerelease"
+    },
+    "releaseInfo": {
+      "releaseName": "FinanceFlow 0.1 BETA",
+      "releaseNotesFile": "RELEASE_NOTES.md"
+    }
+  }
+}
