@@ -91,7 +91,6 @@ FinanceFlow/
 ├── index.html                       # Interface principal
 ├── Dockerfile                       # Imagem da API
 ├── docker-compose.yml               # PostgreSQL para desenvolvimento local
-└── pyproject.toml                   # (não utilizado pelo app web/.NET, se presente)
 ```
 
 ### Tecnologias
@@ -189,8 +188,8 @@ Para recuperação de senha por e-mail, configure `Resend__ApiKey` e `Resend__Fr
 ### Compilar
 
 ```bash
-dotnet restore
-dotnet build --configuration Release
+dotnet restore src/FinanceFlow.Api/FinanceFlow.Api.csproj
+dotnet build src/FinanceFlow.Api/FinanceFlow.Api.csproj --configuration Release
 ```
 
 ### Frontend
